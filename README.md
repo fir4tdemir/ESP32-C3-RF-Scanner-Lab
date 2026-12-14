@@ -1,4 +1,6 @@
 # 📡 2.4 GHz RF & Sinyal Analiz Merkezi (ESP32-C3 + nRF24L01+)
+<img width="3024" height="4032" alt="rf1" src="https://github.com/user-attachments/assets/f24cd786-cd0c-48b2-a75d-812ca8842f6f" />
+<img width="3024" height="4032" alt="rf2" src="https://github.com/user-attachments/assets/1fcf733b-5842-4764-bfda-896c8e1c9246" />
 <img width="1863" height="920" alt="ESP32 1-2" src="https://github.com/user-attachments/assets/729eada9-cde1-4b34-9690-dbbf3136e5ff" />
 <img width="1873" height="1048" alt="ESP32 1-1" src="https://github.com/user-attachments/assets/b13b5252-9028-4316-afc4-4c7396550e02" />
 
