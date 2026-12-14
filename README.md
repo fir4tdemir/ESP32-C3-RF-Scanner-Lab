@@ -33,8 +33,10 @@ Sistemin kararlı çalışması ve nRF24L01+ modülünün anlık akım çekimler
 | **7 - MISO** | `GPIO5` | Sol Header - Pin 1 | SPI Veri Girişi |
 | **8 - IRQ** | Bağlı Değil | - | Kullanılmıyor |
 
-### Devre Şeması
-![Devre Şeması]([ESP32-C3-RF-Scanner-Lab.pdf](https://github.com/user-attachments/files/36347574/ESP32-C3-RF-Scanner-Lab.pdf))
+Devre Şeması
+[ESP32-C3-RF-Scanner-Lab.pdf](https://github.com/user-attachments/files/36347741/ESP32-C3-RF-Scanner-Lab.pdf)
+
+
 
 ---
 
