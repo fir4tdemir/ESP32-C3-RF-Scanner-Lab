@@ -1,4 +1,7 @@
 # 📡 2.4 GHz RF & Sinyal Analiz Merkezi (ESP32-C3 + nRF24L01+)
+<img width="1863" height="920" alt="ESP32 1-2" src="https://github.com/user-attachments/assets/729eada9-cde1-4b34-9690-dbbf3136e5ff" />
+<img width="1873" height="1048" alt="ESP32 1-1" src="https://github.com/user-attachments/assets/b13b5252-9028-4316-afc4-4c7396550e02" />
+
 
 **ESP32-C3 Super Mini** ve **nRF24L01+** RF modülü kullanılarak geliştirilmiş; dahili web sunucusu üzerinden gerçek zamanlı 2.4 GHz spektrum analizi, waterfall (şelale) grafiği, Wi-Fi/Bluetooth (BLE) taraması, yakınlık radarı ve istemci stres testi simülasyonu sunan gömülü sistem laboratuvarı.
 
@@ -31,7 +34,7 @@ Sistemin kararlı çalışması ve nRF24L01+ modülünün anlık akım çekimler
 | **8 - IRQ** | Bağlı Değil | - | Kullanılmıyor |
 
 ### Devre Şeması
-![Devre Şeması](hardware/schematic.png)
+![Devre Şeması]([ESP32-C3-RF-Scanner-Lab.pdf](https://github.com/user-attachments/files/36347574/ESP32-C3-RF-Scanner-Lab.pdf))
 
 ---
 
