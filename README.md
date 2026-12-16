@@ -1,70 +1,62 @@
-# 📡 2.4 GHz RF & Sinyal Analiz Merkezi (ESP32-C3 + nRF24L01+)
-<img width="3024" height="4032" alt="rf1" src="https://github.com/user-attachments/assets/f24cd786-cd0c-48b2-a75d-812ca8842f6f" />
-<img width="3024" height="4032" alt="rf2" src="https://github.com/user-attachments/assets/1fcf733b-5842-4764-bfda-896c8e1c9246" />
-<img width="1863" height="920" alt="ESP32 1-2" src="https://github.com/user-attachments/assets/729eada9-cde1-4b34-9690-dbbf3136e5ff" />
-<img width="1873" height="1048" alt="ESP32 1-1" src="https://github.com/user-attachments/assets/b13b5252-9028-4316-afc4-4c7396550e02" />
+# ESP32-C3 2.4 GHz RF Spectrum Analyzer & Scanner Lab
 
+![Platform](https://img.shields.io/badge/Platform-ESP32--C3-blue.svg)
+![Module](https://img.shields.io/badge/RF_Module-nRF24L01+-green.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-**ESP32-C3 Super Mini** ve **nRF24L01+** RF modülü kullanılarak geliştirilmiş; dahili web sunucusu üzerinden gerçek zamanlı 2.4 GHz spektrum analizi, waterfall (şelale) grafiği, Wi-Fi/Bluetooth (BLE) taraması, yakınlık radarı ve istemci stres testi simülasyonu sunan gömülü sistem laboratuvarı.
-
----
-
-## 🚀 Özellikler
-
-- **Canlı 2.4 GHz Spektrum & Waterfall (Şelale) Grafiği:** nRF24L01+ ile 80 farklı frekans kanalı (2400 MHz – 2479 MHz) üzerinden gerçek zamanlı taşıyıcı sinyali ve parazit yoğunluğu görselleştirmesi.
-- **Wi-Fi & Bluetooth (BLE) Tarayıcı:** Çevredeki kablosuz ağların ve BLE cihazlarının tespit edilmesi, şifreleme türlerinin belirlenmesi ve 1–13 arası Wi-Fi kanal yoğunluğu grafiği.
-- **OUI Üretici Tespiti & FSPL Mesafe Tahmini:** MAC adresi üzerinden donanım üreticisinin (Apple, Samsung, Espressif, TP-Link, ASUS vb.) belirlenmesi ve RSSI değerine göre yaklaşık mesafe hesabı.
-- **Hedef Takip Radarı:** Seçilen tek bir Wi-Fi ağına veya Bluetooth cihazına kilitlenerek anlık sinyal çubuğu ve Web Audio API tabanlı sesli yakınlık uyarısı.
-- **Yoğun Bağlantı (Stres Testi) Simülasyonu:** Eğitim ve laboratuvar testleri için seçilen kanal üzerinde sanal istemci trafiği ve spektrum yükü simülasyonu.
-- **Canlı Olay Günlüğü & CSV Raporlama:** Ortama yeni giren/ayrılan cihazların anlık kaydı ve tarama sonuçlarının tek tıkla `.csv` formatında dışa aktarılması.
+An embedded systems laboratory developed using the **ESP32-C3 Super Mini** and **nRF24L01+** RF transceiver module; offering real-time 2.4 GHz spectrum analysis, waterfall graphing, Wi-Fi/Bluetooth (BLE) scanning, proximity radar, and client stress-test simulation via a built-in web server.
 
 ---
 
-## 🛠️ Donanım Bağlantıları
+## 🚀 Features
 
-Sistemin kararlı çalışması ve nRF24L01+ modülünün anlık akım çekimlerinde ESP32-C3'ün reset atmaması için **3.3V ile GND arasına 10µF – 47µF elektrolitik ve 100nF seramik kapasitör** bağlanması önerilir.
+- **Live 2.4 GHz Spectrum & Waterfall Graph:** Real-time carrier signal and interference density visualization across 80 frequency channels (2400 MHz – 2479 MHz) using the nRF24L01+.
+- **Wi-Fi & Bluetooth (BLE) Scanner:** Detection of surrounding wireless networks and BLE devices, encryption type identification, and Wi-Fi channel density graphing across channels 1–13.
+- **OUI Vendor Lookup & FSPL Distance Estimation:** Hardware manufacturer identification (Apple, Samsung, Espressif, TP-Link, ASUS, etc.) via MAC address and approximate distance calculation based on RSSI values.
+- **Target Tracking Radar:** Lock onto a single selected Wi-Fi network or Bluetooth device for a real-time signal bar and Web Audio API-based audible proximity alerts.
+- **High-Density Connection (Stress Test) Simulation:** Virtual client traffic and spectrum load simulation on a selected channel for educational and laboratory testing purposes.
+- **Live Event Log & CSV Reporting:** Real-time logging of devices entering or leaving the environment and one-click export of scan results in `.csv` format.
 
-| nRF24L01+ Pini | ESP32-C3 Super Mini Pini | Kart Konumu | Görevi |
+---
+
+## 🛠️ Hardware Connections
+
+To ensure stable system operation and prevent the ESP32-C3 from resetting during instantaneous current draws by the nRF24L01+ module, it is recommended to connect a **10µF – 47µF electrolytic capacitor and a 100nF ceramic capacitor between 3.3V and GND**.
+
+| nRF24L01+ Pin | ESP32-C3 Super Mini Pin | Board Location | Function |
 | :--- | :--- | :--- | :--- |
-| **1 - GND** | `GND` | Sağ Header - Pin 2 | Ortak Toprak (Şase) |
-| **2 - VCC** | `3V3` | Sağ Header - Pin 3 | **3.3V** Besleme *(5V bağlamayınız)* |
-| **3 - CE** | `GPIO20` | Sol Header - Pin 7 | Chip Enable |
-| **4 - CSN** | `GPIO21` | Sol Header - Pin 8 | SPI Chip Select |
-| **5 - SCK** | `GPIO4` | Sağ Header - Pin 4 | SPI Saat Sinyali |
-| **6 - MOSI** | `GPIO6` | Sol Header - Pin 2 | SPI Veri Çıkışı |
-| **7 - MISO** | `GPIO5` | Sol Header - Pin 1 | SPI Veri Girişi |
-| **8 - IRQ** | Bağlı Değil | - | Kullanılmıyor |
+| **1 - GND** | `GND` | Right Header - Pin 2 | Common Ground |
+| **2 - VCC** | `3V3` | Right Header - Pin 3 | **3.3V** Power Supply *(Do not connect 5V)* |
+| **3 - CE** | `GPIO20` | Left Header - Pin 7 | Chip Enable |
+| **4 - CSN** | `GPIO21` | Left Header - Pin 8 | SPI Chip Select |
+| **5 - SCK** | `GPIO4` | Right Header - Pin 4 | SPI Clock Signal |
+| **6 - MOSI** | `GPIO6` | Left Header - Pin 2 | SPI Data Out |
+| **7 - MISO** | `GPIO5` | Left Header - Pin 1 | SPI Data In |
+| **8 - IRQ** | Not Connected | - | Unused |
 
-Devre Şeması
-[ESP32-C3-RF-Scanner-Lab.pdf](https://github.com/user-attachments/files/36347741/ESP32-C3-RF-Scanner-Lab.pdf)
-
-
+### Circuit Schematic
+- 📄 [ESP32-C3-RF-Scanner-Lab.pdf](https://github.com/user-attachments/files/36347741/ESP32-C3-RF-Scanner-Lab.pdf)
 
 ---
 
-## 💻 Kurulum ve Yükleme
+## 💻 Installation & Setup
 
-1. **Arduino IDE** üzerinde `esp32` kart paketinin kurulu olduğundan emin olun.
-2. Kütüphane Yöneticisi'nden (**Library Manager**) aşağıdaki kütüphaneleri yükleyin:
-   - `RF24` (TMRh20)
-   - `NimBLE-Arduino` (h2zero)
-3. `.ino` kaynak kodunu açın ve **Tools** menüsünden şu ayarları seçin:
+1. Ensure that the `esp32` board package is installed in **Arduino IDE**.
+2. Install the following libraries from the **Library Manager**:
+   - `RF24` (by TMRh20)
+   - `NimBLE-Arduino` (by h2zero)
+3. Open the `.ino` source code and select the following settings from the **Tools** menu:
    - **Board:** `ESP32C3 Dev Module`
-   - **USB CDC On Boot:** `Enabled` *(Seri port çıktısı için)*
-   - **Partition Scheme:** `Huge APP (3MB No OTA/1MB SPIFFS)` *(Wi-Fi + BLE birlikte derlemek için zorunludur)*
-4. Kodu karta yükleyin ve ardından kart üzerindeki **RST** butonuna bir kez basın.
+   - **USB CDC On Boot:** `Enabled` *(For serial port output)*
+   - **Partition Scheme:** `Huge APP (3MB No OTA/1MB SPIFFS)` *(Mandatory for compiling Wi-Fi + BLE together)*
+4. Upload the code to the board and press the **RST** button on the board once afterward.
 
 ---
 
-## 🌐 Kullanım
+## 🌐 Usage
 
-1. Telefon veya bilgisayarınızın Wi-Fi ayarlarından cihazın oluşturduğu erişim noktasına bağlanın:
-   - **Ağ Adı (SSID):** `RF_Scanner_Lab`
-   - **Şifre:** `12345678`
-2. Tarayıcınızı açın ve adres çubuğuna **`http://192.168.4.1`** yazın.
-3. **Tam Tarama Başlat** butonuna tıklayarak çevredeki Wi-Fi ve Bluetooth cihazlarını analiz edin.
-
----
-
-## ⚠️ Yasal Uyarı
-Bu proje tamamen **eğitim, kablosuz ağ optimizasyonu ve RF sinyal analizi** amacıyla geliştirilmiştir. Yalnızca kendi ağlarınızda ve izinli laboratuvar ortamlarında kullanınız.
+1. From your phone or computer's Wi-Fi settings, connect to the access point created by the device:
+   - **Network Name (SSID):** `RF_Scanner_Lab`
+   - **Password:** `12345678`
+2. Open your browser and navigate to **`http://192.168.4.1`**.
+3. Click the **Start Full Scan** button to analyze surrounding Wi-Fi and Bluetooth devices.
