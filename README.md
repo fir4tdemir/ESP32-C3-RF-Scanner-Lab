@@ -4,6 +4,12 @@
 ![Module](https://img.shields.io/badge/RF_Module-nRF24L01+-green.svg)
 ![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
+<img width="1863" height="920" alt="ESP32 1-2" src="https://github.com/user-attachments/assets/e45e257d-eb4a-4f63-8d38-b96018840504" />
+<img width="1873" height="1048" alt="ESP32 1-1" src="https://github.com/user-attachments/assets/26d93516-c22e-467a-a6ea-fef8f3b0888c" />
+<img width="3024" height="4032" alt="rf1" src="https://github.com/user-attachments/assets/a5bf0381-4915-403c-91d4-416709304b9d" />
+<img width="3024" height="4032" alt="rf2" src="https://github.com/user-attachments/assets/4525754a-c2aa-4025-8942-009efdd9a0d3" />
+
+
 An embedded systems laboratory developed using the **ESP32-C3 Super Mini** and **nRF24L01+** RF transceiver module; offering real-time 2.4 GHz spectrum analysis, waterfall graphing, Wi-Fi/Bluetooth (BLE) scanning, proximity radar, and client stress-test simulation via a built-in web server.
 
 ---
